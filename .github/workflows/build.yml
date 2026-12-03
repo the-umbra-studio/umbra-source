@@ -1,0 +1,35 @@
+name: Build Umbra Studio
+on: [push, workflow_dispatch]
+env:
+  PYTHONUTF8: "1"
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install PyQt6 numpy pillow pyinstaller
+      - run: choco install ffmpeg -y
+      - run: python launch.py --selftest
+      - shell: pwsh
+        run: |
+          $bin = "$env:ChocolateyInstall\lib\ffmpeg\tools\ffmpeg\bin"
+          pyinstaller --noconfirm --windowed --name UmbraStudio --icon umbra/icons/umbra-studio.png --paths . --collect-submodules umbra --add-data "umbra/icons;umbra/icons" --add-binary "$bin\ffmpeg.exe;." --add-binary "$bin\ffprobe.exe;." --add-binary "$bin\ffplay.exe;." --python-option "X utf8" launch.py
+      - uses: actions/upload-artifact@v4
+        with: { name: UmbraStudio-Windows, path: dist/UmbraStudio }
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install PyQt6 numpy pillow pyinstaller
+      - run: brew install ffmpeg
+      - run: python launch.py --selftest
+      - run: |
+          pyinstaller --noconfirm --windowed --name "Umbra Studio" --icon umbra/icons/umbra-studio.png --paths . --collect-submodules umbra --add-data "umbra/icons:umbra/icons" --add-binary "$(which ffmpeg):." --add-binary "$(which ffprobe):." --add-binary "$(which ffplay):." --python-option "X utf8" launch.py
+          mkdir stage && cp -R "dist/Umbra Studio.app" stage/ && ln -s /Applications stage/Applications
+          hdiutil create -volname "Umbra Studio" -srcfolder stage -ov -format UDZO UmbraStudio.dmg
+      - uses: actions/upload-artifact@v4
+        with: { name: UmbraStudio-Mac, path: UmbraStudio.dmg }
