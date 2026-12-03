@@ -1,0 +1,22 @@
+Package: umbra-studio
+Version: 1.0.1
+Architecture: all
+Maintainer: Umbra Studio <umbra-studio@localhost.localdomain>
+Installed-Size: 497
+Depends: python3 (>= 3.9), python3-pyqt6 (>= 6.2), python3-numpy, ffmpeg (>= 7:4.4)
+Recommends: fonts-dejavu-core, fontconfig
+Section: video
+Priority: optional
+Description: private, offline video editor with deep colour grading
+ Umbra Studio is a dark, minimal non-linear video editor for Linux.
+ .
+  * Multi-track timeline: trim, split, move, snap, speed, fades, titles
+  * Node-based colour grading: primaries, lift/gamma/gain/offset wheels,
+    tonal-range wheels, RGB curves, HSL curves, qualifier (secondary
+    grading), .cube LUTs, one-click looks and finishing effects
+  * Waveform, RGB parade, vectorscope and histogram scopes
+  * 16-bit processing and rendering to ProRes 4444 XQ, FFV1, DNxHR,
+    HEVC 10-bit, H.264, AV1 or 16-bit TIFF sequences
+  * Built-in help (F1), command palette (Ctrl+K), command-line renderer
+ .
+ It never connects to the internet: no accounts, no telemetry.

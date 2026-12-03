@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Umbra Studio
+GenericName=Video Editor
+Comment=Private, offline video editor with deep colour grading
+Exec=umbra-studio %F
+Icon=umbra-studio
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=application/x-umbra-project;
+Keywords=video;editor;color;colour;grading;film;timeline;
+StartupWMClass=umbra-studio
+StartupNotify=true

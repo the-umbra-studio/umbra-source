@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Umbra Studio
+
+Files: *
+Copyright: 2026 Umbra Studio
+License: private
+ Private build. All rights reserved. Provided for the personal use of the
+ person who commissioned it; redistribution requires the owner's permission.
+ .
+ This package does not bundle third-party code. FFmpeg, Qt (PyQt6), NumPy and
+ Python are separate system packages installed through apt under their own
+ licences (see /usr/share/doc/ffmpeg, python3-pyqt6 and python3-numpy).
