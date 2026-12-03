@@ -1,5 +1,5 @@
 # Umbra Studio
-A private, offline video editor with colour grading, for Linux, Windows and macOS.
+This is Umbra Studio's official source code. Umbra Studio is a private, offline video editor with colour grading, for Linux, Windows and macOS.
 
 ## Run from source
 Needs Python 3.9+, PyQt6, NumPy and FFmpeg (ffmpeg, ffprobe, ffplay).
