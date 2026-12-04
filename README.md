@@ -13,3 +13,6 @@ Needs Python 3.9+, PyQt6, NumPy and FFmpeg (ffmpeg, ffprobe, ffplay).
 
 ## License
 GNU GPL v3. See `LICENSE` and `THIRD_PARTY.md`.
+
+## Note
+This app is made primarily for Linux.
